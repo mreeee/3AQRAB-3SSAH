@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleVerse - Admin & Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* --- Basic Styles & Variables --- */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e67e22;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --text-color: #333;
+            --admin-bg: #f4f7f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: #fff;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- Page Visibility Control --- */
+        .page {
+            display: none; /* Hide all pages by default */
+        }
+        .page.active {
+            display: block; /* Show only the active page */
+        }
+
+        /* --- Login Page Styles --- */
+        .login-page {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+        }
+        .login-form {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .login-form h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background: #d35400;
+        }
+        .btn.full-width {
+            width: 100%;
+        }
+
+        /* --- Main Site (Store) Styles --- */
+        .main-header {
+            background: #fff;
+            padding: 1rem 0;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo h1 {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        .logo h1 span {
+            color: var(--secondary-color);
+        }
+        .main-nav ul {
+            display: flex;
+        }
+        .main-nav li {
+            margin-left: 2rem;
+        }
+        .main-nav a {
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+        .main-nav a:hover {
+            color: var(--secondary-color);
+        }
+        .header-icons a {
+            margin-left: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            transition: color 0.3s ease;
+        }
+        .header-icons a:hover {
+            color: var(--secondary-color);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            height: 60vh;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .hero-content h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .featured-products {
+            padding: 4rem 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .product-card img {
+            height: 350px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 1.5rem;
+        }
+        .product-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .product-info .price {
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        .add-to-cart-btn {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        .add-to-cart-btn:hover {
+            background: var(--dark-color);
+        }
+
+        /* --- Admin Panel Styles --- */
+        .admin-panel {
+            background-color: var(--admin-bg);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .admin-header {
+            background: #fff;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ddd;
+        }
+        .admin-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .admin-header h1 {
+            color: var(--primary-color);
+        }
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        .admin-content .container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+        .add-product-form, .manage-products {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .manage-products .product-card {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .manage-products .product-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            margin-right: 1.5rem;
+        }
+        .manage-products .product-info {
+            flex-grow: 1;
+            padding: 0;
+        }
+        .manage-products .product-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .edit-btn, .delete-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .edit-btn {
+            background: #3498db;
+        }
+        .delete-btn {
+            background: #e74c3c;
+        }
+
+        /* --- Footer Styles --- */
+        .main-footer {
+            background: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        .social-links a {
+            color: #fff;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+        .main-footer p {
+            margin-top: 1rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .main-header .container, .admin-header .container {
+                flex-direction: column;
+            }
+            .main-nav, .admin-actions {
+                margin-top: 1rem;
+            }
+            .main-nav li {
+                margin: 0 1rem;
+            }
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            .admin-content .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =================== LOGIN PAGE =================== -->
+    <div id="login-page" class="page active">
+        <div class="login-form">
+            <h2>Admin Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn full-width">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================== MAIN SITE (STORE) =================== -->
+    <div id="main-site" class="page">
+        <header class="main-header">
+            <div class="container">
+                <a href="#" class="logo"><h1>Style<span>Verse</span></h1></a>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-icons">
+                    <a href="#"><i class="fas fa-search"></i></a>
+                    <a href="#"><i class="fas fa-shopping-cart"></i></a>
+                    <a href="#" id="admin-login-link"><i class="fas fa-user-shield"></i> Admin</a>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-content">
+                    <h2>New Season Arrivals</h2>
+                    <p>Discover the latest trends in fashion with our new collection.</p>
+                    <a href="#featured" class="btn">Shop Now</a>
+                </div>
+            </section>
+
+            <section id="featured" class="featured-products">
+                <div class="container">
+                    <h2 class="section-title">Featured Products</h2>
+                    <div id="product-grid" class="product-grid">
+                        <!-- Products will be dynamically added here by JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="main-footer">
+            <div class="container">
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+                <p>&copy; 2024 StyleVerse. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =================== ADMIN PANEL =================== -->
+    <div id="admin-panel" class="page">
+        <header class="admin-header">
+            <div class="container">
+                <h1>Admin Dashboard</h1>
+                <div class="admin-actions">
+                    <button id="back-to-store-btn" class="btn">Back to Store</button>
+                    <button id="logout-btn" class="btn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="admin-content">
+            <div class="container">
+                <!-- Add New Product Form -->
+                <div class="add-product-form">
+                    <h2>Add New Product</h2>
+                    <form id="add-product-form">
+                        <div class="form-group">
+                            <label for="product-name">Product Name</label>
+                            <input type="text" id="product-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-price">Price</label>
+                            <input type="text" id="product-price" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-image">Image URL</label>
+                            <input type="text" id="product-image" placeholder="https://...">
+                        </div>
+                        <button type="submit" class="btn full-width">Add Product</button>
+                    </form>
+                </div>
+
+                <!-- Manage Existing Products -->
+                <div class="manage-products">
+                    <h2>Manage Products</h2>
+                    <div id="admin-product-list">
+                        <!-- Admin product list will be generated here by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================== JAVASCRIPT =================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- ELEMENT SELECTION ---
+            const loginPage = document.getElementById('login-page');
+            const mainSite = document.getElementById('main-site');
+            const adminPanel = document.getElementById('admin-panel');
+
+            const loginForm = document.getElementById('login-form');
+            const adminLoginLink = document.getElementById('admin-login-link');
+            const logoutBtn = document.getElementById('logout-btn');
+            const backToStoreBtn = document.getElementById('back-to-store-btn');
+
+            const productGrid = document.getElementById('product-grid');
+            const adminProductList = document.getElementById('admin-product-list');
+            const addProductForm = document.getElementById('add-product-form');
+
+            // --- CONFIGURATION & STATE ---
+            const ADMIN_USERNAME = 'admin';
+            const ADMIN_PASSWORD = 'password';
+
+            // Initial products data
+            let products = [
+                { id: 1, name: 'Classic White T-Shirt', price: '$29.99', image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1887&auto=format&fit=crop' },
+                { id: 2, name: 'Stylish Sneakers', price: '$89.99', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2070&auto=format&fit=crop' },
+                { id: 3, name: 'Denim Jacket', price: '$110.00', image: 'https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?q=80&w=1964&auto=format&fit=crop' },
+                { id: 4, name: 'Summer Dress', price: '$65.50', image: 'https://plus.unsplash.com/premium_photo-1677545183854-4347c2d1a1a5?q=80&w=1887&auto=format&fit=crop' }
+            ];
+            
+            // --- PAGE MANAGEMENT ---
+            function showPage(pageName) {
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                if (pageName === 'login') {
+                    loginPage.classList.add('active');
+                } else if (pageName === 'main') {
+                    mainSite.classList.add('active');
+                } else if (pageName === 'admin') {
+                    adminPanel.classList.add('active');
+                }
+            }
+
+            // --- LOGIN & LOGOUT ---
+            loginForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+
+                if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                    showPage('admin');
+                    loginForm.reset();
+                } else {
+                    alert('Invalid username or password!');
+                }
+            });
+
+            adminLoginLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('login');
+            });
+
+            logoutBtn.addEventListener('click', () => {
+                showPage('login');
+            });
+
+            backToStoreBtn.addEventListener('click', () => {
+                showPage('main');
+            });
+
+            // --- PRODUCT MANAGEMENT ---
+            function renderProducts() {
+                // Render on main site
+                productGrid.innerHTML = products.map(p => `
+                    <div class="product-card" data-id="${p.id}">
+                        <img src="${p.image}" alt="${p.name}">
+                        <div class="product-info">
+                            <h3>${p.name}</h3>
+                            <p class="price">${p.price}</p>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Render on admin panel
+                adminProductList.innerHTML = products.map(p => `
+                    <div class="product-card" data-id="${p.id}">
+                        <img src="${p.image}" alt="${p.name}">
+                        <div class="product-info">
+                            <h3>${p.name}</h3>
+                            <p class="price">${p.price}</p>
+                        </div>
+                        <div class="product-actions">
+                            <button class="edit-btn">Edit</button>
+                            <button class="delete-btn">Delete</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Add event listeners for "Add to Cart" buttons
+                document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const productCard = button.closest('.product-card');
+                        const productName = productCard.querySelector('h3').innerText;
+                        alert(`${productName} has been added to your cart!`);
+                    });
+                });
+            }
+
+            // Add Product
+            addProductForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const name = document.getElementById('product-name').value;
+                const price = document.getElementById('product-price').value;
+                const image = document.getElementById('product-image').value || `https://picsum.photos/seed/${Math.random()}/400/400`;
+
+                const newProduct = {
+                    id: Date.now(), // simple unique id
+                    name,
+                    price,
+                    image
+                };
+
+                products.push(newProduct);
+                renderProducts();
+                addProductForm.reset();
+                alert('Product added successfully!');
+            });
+
+            // Delete or Edit Product (using Event Delegation)
+            adminProductList.addEventListener('click', (event) => {
+                const target = event.target;
+                const productCard = target.closest('.product-card');
+                if (!productCard) return;
+
+                const productId = parseInt(productCard.dataset.id);
+
+                if (target.classList.contains('delete-btn')) {
+                    if (confirm('Are you sure you want to delete this product?')) {
+                        products = products.filter(p => p.id !== productId);
+                        renderProducts();
+                        alert('Product deleted!');
+                    }
+                }
+
+                if (target.classList.contains('edit-btn')) {
+                    const productToEdit = products.find(p => p.id === productId);
+                    const newName = prompt('Edit Product Name:', productToEdit.name);
+                    const newPrice = prompt('Edit Product Price:', productToEdit.price);
+
+                    if (newName !== null && newPrice !== null) {
+                        productToEdit.name = newName;
+                        productToEdit.price = newPrice;
+                        renderProducts();
+                        alert('Product updated!');
+                    }
+                }
+            });
+
+            // --- INITIALIZE ---
+            renderProducts();
+            showPage('main'); // Start on the main page
+        });
+    </script>
+</body>
+</html>
